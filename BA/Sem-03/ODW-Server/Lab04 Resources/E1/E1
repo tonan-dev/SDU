@@ -1,0 +1,9 @@
+My app:
+https://developers.facebook.com/apps/618145455757977/dashboard/
+
+Graph API Explorer
+https://developers.facebook.com/tools/explorer/?method=GET&path=me%3Ffields%3Did%2Cname%2Cbirthday&version=v8.0
+
+Curl request to REST API
+curl -H "Authorization: Bearer <REDACTED: revoked Facebook access token>" https://graph.facebook.com/v8.0/me?fields=id,name,birthday
+

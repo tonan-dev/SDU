@@ -1,0 +1,125 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: kafka-scaled-input
+  namespace: default
+  labels:
+    deploymentName: input-service
+spec:
+  scaleTargetRef:
+    name: input-service
+  #https://developers.redhat.com/articles/2023/12/29/autoscaling-kafka-workloads-custom-metrics-autoscaler#kafka_scaler_configuration
+  #behavior:
+  #  scaleDown:
+  #    stabilizationWindowSeconds: 300 # seconds
+  #  scaleUp:
+  #    stabilizationWindowSeconds: 30 # seconds
+  pollingInterval: 30 # seconds
+  cooldownPeriod: 30 # seconds
+  maxReplicaCount: 10
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka-service-1:9092,kafka-service-2:9092,kafka-service-3:9092
+        consumerGroup: input-group
+        topic: Input
+        # Optional
+        lagThreshold: "100" # when to scale up
+        offsetResetPolicy: latest
+  minReplicaCount: 1
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: kafka-scaled-collision
+  namespace: default
+  labels:
+    deploymentName: collision-service
+spec:
+  scaleTargetRef:
+    name: collision-service
+  pollingInterval: 30 # seconds
+  cooldownPeriod: 30 # seconds
+  maxReplicaCount: 10
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka-service-1:9092,kafka-service-2:9092,kafka-service-3:9092
+        consumerGroup: collision-group
+        topic: Collision
+        # Optional
+        lagThreshold: "100" # when to scale up
+        offsetResetPolicy: latest
+  minReplicaCount: 1
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: kafka-scaled-world
+  namespace: default
+  labels:
+    deploymentName: world-service
+spec:
+  scaleTargetRef:
+    name: world-service
+  pollingInterval: 30 # seconds
+  cooldownPeriod: 30 # seconds
+  maxReplicaCount: 10
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka-service-1:9092,kafka-service-2:9092,kafka-service-3:9092
+        consumerGroup: world-group
+        topic: World
+        # Optional
+        lagThreshold: "100" # when to scale up
+        offsetResetPolicy: latest
+  minReplicaCount: 1
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: kafka-scaled-ai
+  namespace: default
+  labels:
+    deploymentName: ai-service
+spec:
+  scaleTargetRef:
+    name: ai-service
+  pollingInterval: 30 # seconds
+  cooldownPeriod: 30 # seconds
+  maxReplicaCount: 10
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka-service-1:9092,kafka-service-2:9092,kafka-service-3:9092
+        consumerGroup: ai-group
+        topic: ai
+        # Optional
+        lagThreshold: "100" # when to scale up
+        offsetResetPolicy: latest
+  minReplicaCount: 1
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: kafka-scaled-projectile
+  namespace: default
+  labels:
+    deploymentName: projectile-service
+spec:
+  scaleTargetRef:
+    name: projectile-service
+  pollingInterval: 30 # seconds
+  cooldownPeriod: 30 # seconds
+  maxReplicaCount: 10
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka-service-1:9092,kafka-service-2:9092,kafka-service-3:9092
+        consumerGroup: projectile-group
+        topic: projectile
+        # Optional
+        lagThreshold: "100" # when to scale up
+        offsetResetPolicy: latest
+  minReplicaCount: 1

@@ -1,0 +1,129 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: offer-service
+spec:
+  ports:
+    -
+      name: http
+      port: 80
+      protocol: TCP
+      targetPort: 80
+  selector:
+    app: offer-service-pod
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: offer-service-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: offer-service-pod
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: offer-service-pod
+    spec:
+      containers:
+        -
+          image: "ghcr.io/antje12/ba/offer-service:{IMG_TAG}"
+          imagePullPolicy: Always
+          name: offer-service
+          ports:
+            -
+              containerPort: 80
+          resources:
+            limits:
+              cpu: 200m
+              memory: 200Mi
+            requests:
+              cpu: 100m
+              memory: 100Mi
+          readinessProbe:
+            httpGet:
+              path: /OfferService/Get
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 3
+      imagePullSecrets:
+        -
+          name: regcred
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: offer-database
+spec:
+  ports:
+    -
+      port: 3306
+      targetPort: 3306
+  selector:
+    app: offer-database-pod
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: offer-database-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: offer-database-pod
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: offer-database-pod
+    spec:
+      containers:
+        -
+          args:
+            - "--default-authentication-plugin=mysql_native_password"
+          image: "ghcr.io/antje12/ba/offer-database:{IMG_TAG}"
+          name: mysql
+          ports:
+            -
+              containerPort: 3306
+          resources:
+            limits:
+              cpu: 200m
+              memory: 600Mi
+            requests:
+              cpu: 100m
+              memory: 400Mi
+          volumeMounts:
+            -
+              mountPath: /var/lib/mysql
+              name: offer-persistent-storage
+      imagePullSecrets:
+        -
+          name: regcred
+      volumes:
+        -
+          name: offer-persistent-storage
+          persistentVolumeClaim:
+            claimName: offer-pv-claim
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    app: offer-database-pod
+  name: offer-pv-claim
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  volumeMode: Filesystem

@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/BackGround"
+    tools:layout_editor_absoluteX="0dp"
+    tools:layout_editor_absoluteY="65dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/createAccountTitle"
+            android:layout_width="364dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="#00000000"
+            android:backgroundTint="#00FFFFFF"
+            android:text="@string/create_Account_Title"
+            android:textSize="34sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:textAlignment="gravity"
+            android:textColor="@color/MainText" />
+
+        <TextView
+            android:id="@+id/studentEmailTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/student_email_title"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="@+id/createAccountTitle"
+            app:layout_constraintTop_toBottomOf="@+id/createAccountTitle"
+            android:textColor="@color/MainText" />
+
+        <TextView
+            android:id="@+id/userNameTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/username_title"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="@+id/EmailIcon"
+            app:layout_constraintTop_toBottomOf="@+id/EmailIcon"
+            android:textColor="@color/MainText" />
+
+        <TextView
+            android:id="@+id/passwordTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/password"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="@+id/userNameIcon"
+            app:layout_constraintTop_toBottomOf="@+id/userNameIcon"
+            android:textColor="@color/MainText" />
+
+        <TextView
+            android:id="@+id/eductaionCityTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/education_city_title"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="@+id/passwordIcon"
+            app:layout_constraintTop_toBottomOf="@+id/passwordIcon"
+            android:textColor="@color/MainText" />
+
+        <TextView
+            android:id="@+id/educationLineTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/education_line_title"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="@+id/educationCityIcon"
+            app:layout_constraintTop_toBottomOf="@+id/educationCityIcon"
+            android:textColor="@color/MainText" />
+
+        <ImageView
+            android:id="@+id/EmailIcon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toStartOf="@+id/studentEmailTitle"
+            app:layout_constraintTop_toBottomOf="@+id/studentEmailTitle"
+            app:srcCompat="@drawable/ic_email" />
+
+        <ImageView
+            android:id="@+id/userNameIcon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toStartOf="@+id/userNameTitle"
+            app:layout_constraintTop_toBottomOf="@+id/userNameTitle"
+            app:srcCompat="@drawable/ic_user" />
+
+        <ImageView
+            android:id="@+id/passwordIcon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toStartOf="@+id/passwordTitle"
+            app:layout_constraintTop_toBottomOf="@+id/passwordTitle"
+            app:srcCompat="@drawable/ic_password" />
+
+        <ImageView
+            android:id="@+id/educationCityIcon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toStartOf="@+id/eductaionCityTitle"
+            app:layout_constraintTop_toBottomOf="@+id/eductaionCityTitle"
+            app:srcCompat="@drawable/ic_city1" />
+
+        <ImageView
+            android:id="@+id/educationLineIcon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toStartOf="@+id/educationLineTitle"
+            app:layout_constraintTop_toBottomOf="@+id/educationLineTitle"
+            app:srcCompat="@drawable/ic_graduation_cap" />
+
+        <EditText
+            android:id="@+id/studentEmailText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="24dp"
+            android:backgroundTint="@color/ButtonsDormant"
+            android:ems="10"
+            android:inputType="textEmailAddress"
+            android:minHeight="48dp"
+            android:singleLine="false"
+            android:text="@string/email"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/EmailIcon"
+            app:layout_constraintTop_toTopOf="@+id/EmailIcon"
+            android:textColor="@color/SlightHiddenText"
+            tools:textSize="20sp" />
+
+        <EditText
+            android:id="@+id/userNameText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="24dp"
+            android:background="?attr/editTextBackground"
+            android:backgroundTint="@color/ButtonsDormant"
+            android:ems="10"
+            android:inputType="textPersonName"
+            android:minHeight="48dp"
+            android:singleLine="false"
+            android:text="@string/name"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/userNameIcon"
+            app:layout_constraintTop_toTopOf="@+id/userNameIcon"
+            android:textColor="@color/SlightHiddenText"
+            tools:textSize="20sp" />
+
+        <EditText
+            android:id="@+id/passwordText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="24dp"
+            android:backgroundTint="@color/ButtonsDormant"
+            android:ems="10"
+            android:inputType="textPassword"
+            android:minHeight="48dp"
+            android:text="@string/password"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/passwordIcon"
+            app:layout_constraintTop_toTopOf="@+id/passwordIcon"
+            android:textColor="@color/SlightHiddenText"
+            tools:textSize="20sp" />
+
+        <CheckBox
+            android:id="@+id/termsConditionClick"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="24dp"
+            android:text="@string/terms_conditions"
+            android:textAlignment="center"
+            android:textColor="@color/MainText"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView"
+            tools:textSize="16sp" />
+
+        <Button
+            android:id="@+id/createAccountButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="24dp"
+            android:text="@string/create_Account_Title"
+            android:textColor="@color/MainText"
+            android:textColorHighlight="@color/ButtonsActive"
+            android:onClick="login"
+            android:textSize="20sp"
+            app:iconTint="#00565656"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/termsConditionClick"
+            tools:background="@color/ButtonsDormant" />
+
+        <TextView
+            android:id="@+id/HaveAccountTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="98dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/have_account_title"
+            app:layout_constraintEnd_toStartOf="@+id/signInLink"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/createAccountButton"
+            android:textColor="@color/SlightHiddenText" />
+
+        <TextView
+            android:id="@+id/signInLink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="98dp"
+            android:text="@string/sign_in_title"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/HaveAccountTitle"
+            app:layout_constraintTop_toTopOf="@+id/HaveAccountTitle"
+            android:textColor="@color/MainText" />
+
+        <Spinner
+            android:id="@+id/citySpinner"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="24dp"
+            android:backgroundTint="@color/ButtonsDormant"
+            android:dropDownSelector="@android:drawable/list_selector_background"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/educationCityIcon"
+            app:layout_constraintTop_toTopOf="@+id/educationCityIcon" />
+
+        <Spinner
+            android:id="@+id/educationSpinner"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="24dp"
+            android:backgroundTint="@color/ButtonsDormant"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/educationLineIcon"
+            app:layout_constraintTop_toTopOf="@+id/educationLineIcon" />
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="24dp"
+            android:text="TextView"
+            android:textAlignment="center"
+            android:textColor="#FF0000"
+            android:visibility="invisible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/educationSpinner" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

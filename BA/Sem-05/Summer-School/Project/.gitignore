@@ -1,0 +1,8 @@
+# backend binary
+backend/backend
+
+# frontend binary
+frontend/frontend
+
+# runner
+actions-runner/

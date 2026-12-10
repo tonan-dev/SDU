@@ -1,0 +1,126 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service
+spec:
+  ports:
+    -
+      name: http
+      port: 80
+      protocol: TCP
+      targetPort: 80
+  selector:
+    app: user-service-pod
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: user-service-pod
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: user-service-pod
+    spec:
+      containers:
+        -
+          image: "ghcr.io/antje12/ba/user-service:{IMG_TAG}"
+          imagePullPolicy: Always
+          name: user-service
+          ports:
+            -
+              containerPort: 80
+          resources:
+            limits:
+              cpu: 200m
+              memory: 200Mi
+            requests:
+              cpu: 100m
+              memory: 100Mi
+          readinessProbe:
+            httpGet:
+              path: /UserService/Get
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 3
+      imagePullSecrets:
+        -
+          name: regcred
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-database
+spec:
+  ports:
+    -
+      port: 3306
+      targetPort: 3306
+  selector:
+    app: user-database-pod
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-database-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: user-database-pod
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: user-database-pod
+    spec:
+      containers:
+        -
+          args:
+            - "--default-authentication-plugin=mysql_native_password"
+          image: "ghcr.io/antje12/ba/user-database:{IMG_TAG}"
+          name: mysql
+          ports:
+            -
+              containerPort: 3306
+          resources:
+            limits:
+              cpu: 200m
+              memory: 600Mi
+            requests:
+              cpu: 100m
+              memory: 400Mi
+          volumeMounts:
+            -
+              mountPath: /var/lib/mysql
+              name: user-persistent-storage
+      imagePullSecrets:
+        -
+          name: regcred
+      volumes:
+        -
+          name: user-persistent-storage
+          persistentVolumeClaim:
+            claimName: user-pv-claim
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    app: user-database-pod
+  name: user-pv-claim
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  volumeMode: Filesystem

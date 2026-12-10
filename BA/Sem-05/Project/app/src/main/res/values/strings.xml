@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">SDU STUDENTS</string>
+    <string name="title_feed">Feed</string>
+    <string name="title_faq">Faq</string>
+    <string name="title_post">Post</string>
+    <string name="title_profile">Profile</string>
+    <string name="title_setting">Settings</string>
+    <string name="create_Account_Title">Create Account</string>
+    <string name="student_email_title">Student E-mail</string>
+    <string name="username_title">User Name</string>
+    <string name="password">Password</string>
+    <string name="education_city_title">Education City</string>
+    <string name="education_line_title">Education Line</string>
+    <string name="terms_conditions">By creating an account, you agree to our Terms and Conditions</string>
+    <string name="have_account_title">Already have an account?</string>
+    <string name="sign_in_title">Sign in!</string>
+    <string name="username_email_title">User Name or E-mail</string>
+    <string name="dont_account">Don\'t have an account?</string>
+    <string name="sign_up_title">Sign up!</string>
+    <string name="my_posts_title">My Posts</string>
+    <string name="liked_posts_title">Liked Posts</string>
+    <string name="name">Name</string>
+    <string name="email">email@email.com</string>
+    <string name="placeholderPost">placeholder Post placeholder Post test placeholder Post placeholder Post test placeholder Post placeholder test Post placeholder Post test placeholder test Post placeholder Post placeholder Post</string>
+    <string name="logoutButton">Logout</string>
+
+</resources>

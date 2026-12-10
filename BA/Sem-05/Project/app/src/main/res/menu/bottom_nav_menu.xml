@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/navigation_feed"
+        android:icon="@drawable/ic_home"
+        android:title="@string/title_feed" />
+
+    <item
+        android:id="@+id/navigation_faq"
+        android:icon="@drawable/ic_faq"
+        android:title="@string/title_faq" />
+
+    <item
+        android:id="@+id/navigation_post"
+        android:icon="@drawable/add"
+        android:title="@string/title_post" />
+
+    <item
+        android:id="@+id/navigation_profile"
+        android:icon="@drawable/ic_user"
+        android:title="@string/title_profile" />
+
+    <item
+        android:id="@+id/navigation_setting"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/title_setting" />
+
+</menu>
